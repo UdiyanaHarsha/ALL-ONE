@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d38">
+  <title>ALL ONE | Smart Learning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ALL ONE home">
+        <span class="brand-icon">A</span>
+        <span>ALL <b>ONE</b><small>SMART LEARNING</small></span>
+      </a>
+
+      <nav class="program-switch" aria-label="Choose programme">
+        <button class="program-btn active" data-program="btech">B.Tech</button>
+        <button class="program-btn" data-program="degree">Degree</button>
+        <span class="switch-indicator"></span>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button>
+        <button class="profile-btn" id="profileBtn">STUDENT</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-label">LEARNING SPACE</div>
+        <button class="side-link active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="side-link" data-page="subjects">▤ <span>My Subjects</span></button>
+        <button class="side-link" data-page="important">✦ <span>Important Topics</span></button>
+        <button class="side-link" data-page="questions">▣ <span>Question Bank</span></button>
+        <button class="side-link" data-page="bookmarks">♡ <span>Bookmarks</span></button>
+        <button class="side-link" data-page="progress">◷ <span>My Progress</span></button>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span>✧</span>
+            <strong>Keep learning!</strong>
+            <p>Small steps every day lead to big results.</p>
+          </div>
+          <div class="sidebar-footer">ALL ONE · LEARN SMARTER</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="hero" id="hero">
+          <div class="hero-content">
+            <span class="eyebrow" id="heroEyebrow">YOUR LEARNING JOURNEY</span>
+            <h1 id="heroTitle">Learn today.<br><span>Lead tomorrow.</span></h1>
+            <p id="heroDescription">Your subjects, syllabus and exam preparation — all in one place.</p>
+            <button class="primary-btn" id="exploreBtn">Explore subjects <span>→</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="hero-symbol">✧</div>
+            <div class="floating-note">LEARN · PRACTICE · GROW</div>
+          </div>
+        </section>
+
+        <section class="welcome-row">
+          <div>
+            <p class="muted" id="programmeLabel">B.TECH · JNTUH · R25</p>
+            <h2 id="pageHeading">Your learning dashboard</h2>
+            <p class="subheading" id="pageSubheading">Choose a subject and continue learning.</p>
+          </div>
+          <div class="semester-control">
+            <label for="semesterSelect" id="semesterLabel">Semester</label>
+            <select id="semesterSelect">
+              <option value="All">All semesters</option>
+              <option value="I">Semester I</option>
+              <option value="II">Semester II</option>
+              <option value="III">Semester III</option>
+              <option value="IV">Semester IV</option>
+              <option value="V">Semester V</option>
+              <option value="VI">Semester VI</option>
+              <option value="VII">Semester VII</option>
+              <option value="VIII">Semester VIII</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="statsGrid">
+          <article class="stat-card">
+            <span class="stat-icon blue">▤</span>
+            <div><p>Subjects</p><strong id="subjectCount">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon purple">✦</span>
+            <div><p>Units</p><strong id="unitCount">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green">✓</span>
+            <div><p>Topics completed</p><strong id="completedCount">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon orange">♡</span>
+            <div><p>Bookmarks</p><strong id="bookmarkCount">0</strong></div>
+          </article>
+        </section>
+
+        <section class="content-section" id="subjectsSection">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR CURRICULUM</span>
+              <h2 id="sectionTitle">Explore your subjects</h2>
+            </div>
+            <div class="search-box">
+              <span>⌕</span>
+              <input id="searchInput" type="search" placeholder="Search subjects...">
+            </div>
+          </div>
+          <div class="subject-grid" id="subjectGrid"></div>
+        </section>
+
+        <section class="content-section detail-section" id="detailSection" hidden>
+          <button class="back-btn" id="backBtn">← Back to subjects</button>
+          <div class="detail-header">
+            <div>
+              <span class="eyebrow" id="detailCode">SUBJECT</span>
+              <h2 id="detailName">Subject name</h2>
+              <p id="detailDescription"></p>
+            </div>
+            <button class="outline-btn" id="bookmarkSubjectBtn">♡ Bookmark subject</button>
+          </div>
+          <div class="detail-layout">
+            <div class="unit-panel">
+              <h3>Course units</h3>
+              <div id="unitList" class="unit-list"></div>
+            </div>
+            <div class="topic-panel">
+              <span class="eyebrow">UNIT CONTENT</span>
+              <h3 id="unitTitle">Select a unit</h3>
+              <p id="unitDescription">Choose a unit to view its topics.</p>
+              <div id="topicList" class="topic-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="resourceSection" hidden>
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">EXAM PREPARATION</span>
+              <h2 id="resourceTitle">Study resources</h2>
+            </div>
+          </div>
+          <div id="resourceList" class="resource-list"></div>
+        </section>
+
+        <section class="content-section" id="progressSection" hidden>
+          <span class="eyebrow">YOUR PERFORMANCE</span>
+          <h2>Learning progress</h2>
+          <div class="progress-card">
+            <div class="progress-top">
+              <strong>Overall completion</strong>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <p id="progressText">Complete topics to build your progress.</p>
+          </div>
+          <div id="progressSubjects" class="progress-subjects"></div>
+        </section>
+
+        <footer class="footer">
+          <span>ALL ONE — Your learning companion.</span>
+          <span>Learn · Revise · Achieve</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
